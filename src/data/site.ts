@@ -3,8 +3,8 @@
  * Placeholder copy lives here — edit this file, not the components.
  */
 import type { ImageMetadata } from "astro"
-import spiritLibraryCover from "@/assets/projects/spirit-library.png"
-import PaymentCover from "@/assets/projects/payment-processing-platform.png"
+import spiritLibraryCover from "@/assets/projects/library.webp"
+import PaymentCover from "@/assets/projects/payments.webp"
 export type IconName =
   | "arrow-up-right"
   | "arrow-down"
@@ -44,6 +44,10 @@ export type Project = {
    * Falls back to the project title.
    */
   cover?: ImageMetadata | string
+  /** Where the cover's focal point sits. Defaults to center. */
+  coverPosition?: "top" | "center"
+  /** Describes the cover image. The project title is already adjacent, so don't repeat it. */
+  coverAlt?: string
 }
 
 export type Capability = {
@@ -132,7 +136,7 @@ export const site: Site = {
     },
     {
       label: "Infrastructure",
-      detail: "Cloud · Docker · CI/CD · PostgreSQL · Redis",
+      detail: "Cloud · Docker · CI/CD · Databases · Redis",
     },
     {
       label: "Creative front-end",
@@ -182,11 +186,14 @@ export const site: Site = {
       month: "Oct",
       year: "2026",
       description:
-        "A living personal library of everything I learn. Each note is an MDX file grouped by topic and source, then compiled into static pages by Astro at build time. No database, no CMS, no editor to log into.",
+        "A website where I keep everything I'm learning, organized by subject and source. I write each note as a plain text file, and the site builds itself from those files.",
       technologies: ["Astro", "MDX", "React", "TailwindCSS"],
       github: "https://github.com/syedumaircodes/commonplace",
       live: "https://spiritlibrary.vercel.app",
       cover: spiritLibraryCover,
+      coverPosition: "top",
+      coverAlt:
+        "Black-and-white photograph of three fluted marble columns against dense trees",
     },
     {
       id: "payment-processing-platform",
@@ -195,17 +202,12 @@ export const site: Site = {
       month: "Nov",
       year: "2026",
       description:
-        "Production-grade payments backend built using microservices with one guarantee: not a single cent is lost, a customer is never charged twice, and nothing crashes mid-transfer. Wallets, payments, events, metrics and observability are each their own service.",
-      technologies: [
-        "Go",
-        "Redis",
-        "NATS Jetstream",
-        "PostgreSQL",
-        "Grafana",
-        "Kubernetes",
-      ],
+        "A payments system that keeps track of balances and moves money in and out of wallets. Every cent stays accounted for and a customer is charged once. A transfer either completes fully or doesn't move money.",
+      technologies: ["Go", "Redis", "NATS", "PostgreSQL"],
       github: "https://github.com/syedumaircodes/payment-processing-platform",
       cover: PaymentCover,
+      coverAlt:
+        "Black-and-white photograph of a steel vault door and its locking wheel",
     },
   ],
 
