@@ -60,7 +60,9 @@ ${project.description}
 
 ## Contact
 
-Have a product to ship or a role to fill? ${link("Email me", `mailto:${site.email}`)}.
+Have a product to ship or a role to fill?
+
+${link("Email me", `mailto:${site.email}`)}
 
 ## Links
 
