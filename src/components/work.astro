@@ -14,6 +14,8 @@ const projects = site.projects.map((project) => ({
     typeof project.cover === "string" ? undefined : project.cover?.width,
   coverHeight:
     typeof project.cover === "string" ? undefined : project.cover?.height,
+  coverPosition: project.coverPosition ?? "center",
+  coverAlt: project.coverAlt ?? project.title,
 }))
 ---
 
@@ -34,17 +36,15 @@ const projects = site.projects.map((project) => ({
       </h2>
     </div>
 
-    <div class="mt-12 sm:mt-16 lg:mt-20">
-      {projects.map((project, index) => (
-        <article class="group">
-          {index > 0 && (
-            <span data-reveal="rule" class="mb-16 block h-px w-full sm:mb-24" />
-          )}
-
-          <div
-            class="relative overflow-hidden bg-secondary"
-            data-reveal="media"
-          >
+    <div
+      class="mt-12 space-y-16 sm:mt-16 sm:space-y-24 lg:mt-20 lg:space-y-28"
+    >
+      {projects.map((project) => (
+        <article
+          class="group grid gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-center lg:gap-12 xl:gap-16"
+        >
+          {/* Media */}
+          <div class="relative overflow-hidden bg-secondary" data-reveal="media">
             {project.coverSrc ? (
               project.live ? (
                 <a
@@ -62,13 +62,14 @@ const projects = site.projects.map((project) => ({
                   >
                     <img
                       src={project.coverSrc}
-                      alt={`Screenshot of ${project.title}`}
+                      alt={project.coverAlt}
                       width={project.coverWidth}
                       height={project.coverHeight}
                       loading="lazy"
                       fetchpriority="low"
                       decoding="async"
-                      class="h-full w-full object-cover object-top transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
+                      class="h-full w-full object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
+                      style={`object-position: ${project.coverPosition}`}
                     />
                   </span>
                 </a>
@@ -80,19 +81,20 @@ const projects = site.projects.map((project) => ({
                   >
                     <img
                       src={project.coverSrc}
-                      alt={`Screenshot of ${project.title}`}
+                      alt={project.coverAlt}
                       width={project.coverWidth}
                       height={project.coverHeight}
                       loading="lazy"
                       fetchpriority="low"
                       decoding="async"
-                      class="h-full w-full object-cover object-top transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
+                      class="h-full w-full object-cover transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"
+                      style={`object-position: ${project.coverPosition}`}
                     />
                   </span>
                 </div>
               )
             ) : (
-              <div class="flex aspect-4/3 w-full items-center justify-center sm:aspect-16/10 lg:aspect-16/9">
+              <div class="flex aspect-4/3 w-full items-center justify-center sm:aspect-16/10">
                 <span class="display text-2xl text-muted-foreground">
                   {project.title}
                 </span>
@@ -101,64 +103,60 @@ const projects = site.projects.map((project) => ({
           </div>
 
           {/* Details */}
-          <div class="mt-8 grid gap-8 md:grid-cols-[1.05fr_0.95fr] md:gap-16 lg:mt-10">
-            <div>
-              <p class="meta text-muted-foreground" data-reveal="text">
-                {project.category} / {project.month} {project.year}
-              </p>
-              <h3 class="display mt-4 text-[clamp(2rem,3.6vw,3.25rem)]">
-                <span class="-mb-[0.14em] block overflow-hidden pb-[0.14em]">
-                  <span
-                    data-reveal="line"
-                    style="--reveal-delay: 90ms"
-                    class="block"
-                  >
-                    {project.title}
-                  </span>
+          <div class="flex flex-col justify-center lg:py-4">
+            <p class="meta text-muted-foreground" data-reveal="text">
+              {project.category} / {project.month} {project.year}
+            </p>
+            <h3 class="display mt-4 text-[clamp(2rem,3.2vw,3.25rem)]">
+              <span class="-mb-[0.14em] block overflow-hidden pb-[0.14em]">
+                <span
+                  data-reveal="line"
+                  style="--reveal-delay: 90ms"
+                  class="block"
+                >
+                  {project.title}
                 </span>
-              </h3>
-            </div>
+              </span>
+            </h3>
 
-            <div class="md:pt-10">
-              <p
-                class="max-w-lg text-base leading-relaxed text-pretty text-muted-foreground"
-                data-reveal="text"
-                style="--reveal-delay: 180ms"
-              >
-                {project.description}
-              </p>
+            <p
+              class="mt-6 max-w-lg text-base leading-relaxed text-pretty text-muted-foreground"
+              data-reveal="text"
+              style="--reveal-delay: 180ms"
+            >
+              {project.description}
+            </p>
 
-              <p
-                class="meta mt-6 text-muted-foreground"
-                data-reveal="text"
-                style="--reveal-delay: 260ms"
-              >
-                {project.technologies.join("  ·  ")}
-              </p>
+            <p
+              class="meta mt-6 text-muted-foreground"
+              data-reveal="text"
+              style="--reveal-delay: 260ms"
+            >
+              {project.technologies.join("  ·  ")}
+            </p>
 
-              <div
-                class="mt-7 flex flex-wrap items-center gap-3"
-                data-reveal="text"
-                style="--reveal-delay: 340ms"
-              >
-                {project.live && (
-                  <ActionLink
-                    href={project.live}
-                    label="Visit site"
-                    variant="primary"
-                    icon="arrow-up-right"
-                    external
-                  />
-                )}
-                {project.github && (
-                  <ActionLink
-                    href={project.github}
-                    label="View source"
-                    icon="github"
-                    external
-                  />
-                )}
-              </div>
+            <div
+              class="mt-8 flex flex-wrap items-center gap-3"
+              data-reveal="text"
+              style="--reveal-delay: 340ms"
+            >
+              {project.live && (
+                <ActionLink
+                  href={project.live}
+                  label="Visit site"
+                  variant="primary"
+                  icon="arrow-up-right"
+                  external
+                />
+              )}
+              {project.github && (
+                <ActionLink
+                  href={project.github}
+                  label="View source"
+                  icon="github"
+                  external
+                />
+              )}
             </div>
           </div>
         </article>
