@@ -119,7 +119,7 @@ export const site: Site = {
   role: "Full-stack software engineer",
   headline: "I turn ideas into *software*\nthat works in the real world.",
   intro:
-    "I'm Syed Umair Ali, an AI Native Engineer in Karachi. In the past year I've shipped 9 projects for 5 clients, and I build backends, interfaces, and the deployment pipeline that gets a product into users' hands.",
+    "I'm Syed Umair Ali, an AI Native Engineer in Karachi. In the past year I've shipped 9 projects for 5 clients, and I work wherever the problem is, whether that's data models, APIs, interfaces, or the deploy that finally ships it.",
   email: "syedumairali.617@gmail.com",
   capabilities: [
     {
