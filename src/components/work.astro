@@ -26,25 +26,30 @@ const projects = site.projects.map((project) => ({
 >
   <div class="pt-10 sm:pt-14">
     <!-- Section head -->
-    <div class="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
+    <div
+      class="flex flex-wrap items-end justify-between gap-x-8 gap-y-4"
+      data-work-section-head
+    >
       <h2 class="display text-[clamp(2.25rem,5vw,4rem)]">
         <span class="-mb-[0.14em] block overflow-hidden pb-[0.14em]">
-          <span data-reveal="line" class="block">
+          <span data-work-reveal="line" class="block">
             Selected Work
           </span>
         </span>
       </h2>
     </div>
 
-    <div
-      class="mt-12 space-y-16 sm:mt-16 sm:space-y-24 lg:mt-20 lg:space-y-28"
-    >
+    <div class="mt-12 space-y-16 sm:mt-16 sm:space-y-24 lg:mt-20 lg:space-y-28">
       {projects.map((project) => (
         <article
           class="group grid gap-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-center lg:gap-12 xl:gap-16"
+          data-work-project
         >
           {/* Media */}
-          <div class="relative overflow-hidden bg-secondary" data-reveal="media">
+          <div
+            class="relative overflow-hidden bg-secondary"
+            data-work-reveal="media"
+          >
             {project.coverSrc ? (
               project.live ? (
                 <a
@@ -57,7 +62,7 @@ const projects = site.projects.map((project) => ({
                   {/* The image sits in a span slightly taller than the frame,
                     so the scroll parallax never bares an edge. */}
                   <span
-                    data-parallax
+                    data-work-parallax
                     class="absolute inset-x-0 -top-[5%] block h-[110%]"
                   >
                     <img
@@ -76,7 +81,7 @@ const projects = site.projects.map((project) => ({
               ) : (
                 <div class="relative block aspect-4/3 overflow-hidden sm:aspect-16/10">
                   <span
-                    data-parallax
+                    data-work-parallax
                     class="absolute inset-x-0 -top-[5%] block h-[110%]"
                   >
                     <img
@@ -104,16 +109,12 @@ const projects = site.projects.map((project) => ({
 
           {/* Details */}
           <div class="flex flex-col justify-center lg:py-4">
-            <p class="meta text-muted-foreground" data-reveal="text">
+            <p class="meta text-muted-foreground" data-work-reveal="text">
               {project.category} / {project.month} {project.year}
             </p>
             <h3 class="display mt-4 text-[clamp(2rem,3.2vw,3.25rem)]">
               <span class="-mb-[0.14em] block overflow-hidden pb-[0.14em]">
-                <span
-                  data-reveal="line"
-                  style="--reveal-delay: 90ms"
-                  class="block"
-                >
+                <span data-work-reveal="line" class="block">
                   {project.title}
                 </span>
               </span>
@@ -121,24 +122,18 @@ const projects = site.projects.map((project) => ({
 
             <p
               class="mt-6 max-w-lg text-base leading-relaxed text-pretty text-muted-foreground"
-              data-reveal="text"
-              style="--reveal-delay: 180ms"
+              data-work-reveal="text"
             >
               {project.description}
             </p>
 
-            <p
-              class="meta mt-6 text-muted-foreground"
-              data-reveal="text"
-              style="--reveal-delay: 260ms"
-            >
+            <p class="meta mt-6 text-muted-foreground" data-work-reveal="text">
               {project.technologies.join("  ·  ")}
             </p>
 
             <div
               class="mt-8 flex flex-wrap items-center gap-3"
-              data-reveal="text"
-              style="--reveal-delay: 340ms"
+              data-work-reveal="text"
             >
               {project.live && (
                 <ActionLink
@@ -164,3 +159,35 @@ const projects = site.projects.map((project) => ({
     </div>
   </div>
 </section>
+
+<script>
+  import { initWorkReveals } from "@/scripts/work-reveals"
+  initWorkReveals()
+</script>
+
+<style>
+  /* Hidden starting states exist only when JavaScript can animate them and
+     motion is welcome. Without either, the projects render as-is. AnimeJS
+     writes only temporary transforms + opacity, then reverts them. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js)
+      [data-work-armed]:not(.is-visible)
+      [data-work-reveal="line"] {
+      transform: translateY(105%);
+    }
+
+    :global(html.js)
+      [data-work-armed]:not(.is-visible)
+      [data-work-reveal="media"] {
+      opacity: 0;
+      transform: translateY(28px) scale(1.045);
+    }
+
+    :global(html.js)
+      [data-work-armed]:not(.is-visible)
+      [data-work-reveal="text"] {
+      opacity: 0;
+      transform: translateY(26px) scale(0.985);
+    }
+  }
+</style>

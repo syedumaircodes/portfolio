@@ -219,7 +219,6 @@ const jsonLd = {
 <script>
   import { initLenis } from "@/scripts/lenis"
   import { initReveals } from "@/scripts/reveal"
-  import { initCoverParallax } from "@/scripts/cover-parallax"
   import { initWebMcp } from "@/scripts/webmcp"
   import { ScrollTrigger } from "gsap/ScrollTrigger"
 
@@ -229,6 +228,5 @@ const jsonLd = {
   lenis?.on("scroll", ScrollTrigger.update)
 
   initReveals()
-  initCoverParallax()
   initWebMcp()
 </script>
