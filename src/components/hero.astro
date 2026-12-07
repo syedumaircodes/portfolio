@@ -4,8 +4,9 @@ import Icon from "@/components/icon.astro"
 import { site } from "@/data/site"
 
 /**
- * The statement is broken into words so each one can rise out of its own clip
- * on load. `*word*` in the data is set in the display face's true italic.
+ * The statement is broken into words so each one can rise and fade in on
+ * load, staggered. `*word*` in the data is set in the display face's true
+ * italic.
  */
 
 type Word = { text: string; italic: boolean }
@@ -25,13 +26,6 @@ const lines: Word[][] = site.headline.split("\n").map((line) =>
 ---
 
 <section id="top" data-hero class="relative isolate">
-  <!-- The curtain: covers the page for a beat, then lifts. -->
-  <div
-    data-curtain
-    aria-hidden="true"
-    class="pointer-events-none fixed inset-0 z-50 bg-background"
-  ></div>
-
   <div class="relative z-10 mx-auto flex min-h-svh w-full max-w-360 flex-col px-6 sm:px-10 lg:px-16">
     <!-- Body -->
     <div class="flex flex-1 flex-col justify-center py-16 sm:py-20 lg:py-24">
@@ -145,29 +139,24 @@ const lines: Word[][] = site.headline.split("\n").map((line) =>
 </script>
 
 <style>
-  /* The curtain only exists when JavaScript can lift it. */
-  [data-curtain] {
-    opacity: 0;
-  }
-
-  :global(html.js) [data-curtain] {
-    opacity: 1;
-  }
-
-  /* Words rise out of a clip. The clip is applied in CSS so the page still
-     renders without JavaScript, and released by the timeline on load. */
   .hero-word {
     display: inline-block;
   }
 
-  :global(html.js) .hero-word {
-    clip-path: inset(-0.25em 0 100% 0);
-  }
+  /* The hidden starting state exists only when JavaScript can animate it
+     and the visitor has not asked for reduced motion. Without JavaScript,
+     or with reduced motion, everything renders as-is. `is-settled` marks
+     the reveal as finished and releases every temporary compositing layer.
 
-  /* Once the reveal has played, the clip is dropped so the words stop
-     holding a compositing layer for the rest of the session. */
-  :global(html.js) [data-hero].is-settled .hero-word {
-    clip-path: none;
+     Only opacity + transform are touched, so nothing can shift layout. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html.js) [data-hero]:not(.is-settled) .hero-word,
+    :global(html.js) [data-hero]:not(.is-settled) [data-support],
+    :global(html.js) [data-hero]:not(.is-settled) [data-index-label],
+    :global(html.js) [data-hero]:not(.is-settled) [data-index-item] {
+      opacity: 0;
+      transform: translateY(12px);
+    }
   }
 
   /* The italic word uses the display face's true italic cut. */

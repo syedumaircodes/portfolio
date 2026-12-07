@@ -1,20 +1,48 @@
-import { getLenis, initLenis, lockScroll, unlockScroll } from "./lenis"
+import { stagger, waapi, type WAAPIAnimation } from "animejs"
 
 /**
- * Hero choreography.
+ * Hero reveal.
  *
- * Two systems run side by side:
+ * One short, orchestrated on-load reveal built on AnimeJS `waapi.animate`
+ * (native Web Animations API under the hood):
  *
- *  1. A load timeline built on the Web Animations API. Every element animates
- *     transform/opacity only, so the whole sequence stays on the compositor.
- *  2. A continuous rAF loop that layers scroll-linked drift and pointer
- *     parallax on top of the finished composition.
+ *   - The statement rises and fades in word by word.
+ *   - The supporting column follows.
+ *   - The capability index staggers in row by row.
  *
- * Both respect prefers-reduced-motion: the timeline is skipped and the final
- * composition is simply rendered.
+ * Performance:
+ *   - Only `transform` and `opacity` are animated; nothing can lay out,
+ *     paint, or shift the page while it runs.
+ *   - When the last animation lands, every inline style AnimeJS added is
+ *     reverted, `is-settled` marks the hero, and the temporary compositing
+ *     layers are released. Nothing keeps running afterwards.
+ *   - There is no curtain, no scroll lock, no scroll-linked or pointer
+ *     parallax. The page is scrollable the whole time.
+ *   - Nothing is hidden in the stylesheet unless JavaScript is present and
+ *     the visitor has not asked for reduced motion; with no JavaScript the
+ *     hero simply renders.
+ *
+ * Accessibility:
+ *   - Content stays in the accessibility tree; only opacity/transform are
+ *     touched, never visibility, display, or reading order.
+ *   - `prefers-reduced-motion: reduce` renders the final composition
+ *     immediately, with no animation at all.
  */
 
+/* Premium, restrained expo-out: quick pickup, long settle. */
 const EASE = "cubic-bezier(0.16, 1, 0.3, 1)"
+
+/* Page-load choreography (ms). Structure first, statement, then support. */
+const TITLE_DELAY = 60
+const TITLE_DURATION = 700
+const WORD_STAGGER = 30
+
+const SUPPORT_DELAY = 320
+const SUPPORT_DURATION = 650
+
+const INDEX_DELAY = 420
+const INDEX_DURATION = 600
+const INDEX_STAGGER = 50
 
 const reduced = () =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -32,287 +60,148 @@ export function initHero() {
   try {
     run(root)
   } catch (error) {
-    // If anything in the timeline fails, drop back to the static composition
+    // If anything in the reveal fails, drop back to the static composition
     // rather than leaving the hero half-animated.
+    root.classList.add("is-settled")
     document.documentElement.classList.remove("js")
     console.error("[hero] choreography failed", error)
   }
 }
 
 function run(root: HTMLElement) {
-  // The hero locks the scroll while it assembles, so the scroll instance has
-  // to exist first. initLenis is idempotent.
-  initLenis()
+  reveal(root)
+  initClock(root)
+}
 
-  const curtain = q<HTMLElement>(root, "[data-curtain]")
-  const title = q<HTMLElement>(root, "[data-title]")
-  const support = q<HTMLElement>(root, "[data-support]")
+/* ---------------------------------------------------------------------
+   On-load reveal
+   --------------------------------------------------------------------- */
+function reveal(root: HTMLElement) {
+  // No motion requested: render the finished composition, no animation.
+  if (reduced()) {
+    root.classList.add("is-settled")
+    return
+  }
 
-  const words = qa<HTMLElement>(root, "[data-word]")
-  const indexItems = qa<HTMLElement>(root, "[data-index-item]")
-  const indexLabel = q<HTMLElement>(root, "[data-index-label]")
+  const animations: WAAPIAnimation[] = []
+  let settled = false
 
-  /* ---------------------------------------------------------------------
-     Load timeline
-  --------------------------------------------------------------------- */
-  if (!reduced()) {
-    const tl: Animation[] = []
-    const at = (
-      el: Element | null | undefined,
-      keyframes: Keyframe[],
-      options: KeyframeAnimationOptions
-    ) => {
-      if (!el) return
-      tl.push(el.animate(keyframes, { fill: "both", ...options }))
+  /* Revert every inline style AnimeJS added, then drop the hidden state.
+     Cancelled `fill` keyframes would otherwise override the stylesheet. */
+  const settle = () => {
+    if (settled) return
+    settled = true
+
+    for (const animation of animations) {
+      try {
+        animation.revert()
+      } catch {
+        /* already gone */
+      }
+      // `revert()` restores `transform`, but AnimeJS' individual-transform
+      // custom properties it set are not covered; remove what we animated.
+      for (const target of animation.targets) {
+        target.style.removeProperty("--translateY")
+        target.style.removeProperty("--scale")
+      }
+    }
+    root.classList.add("is-settled")
+  }
+
+  try {
+    const words = qa<HTMLElement>(root, "[data-word]")
+    const support = q<HTMLElement>(root, "[data-support]")
+    const indexLabel = q<HTMLElement>(root, "[data-index-label]")
+    const indexItems = qa<HTMLElement>(root, "[data-index-item]")
+
+    /* `from`/`to` are explicit: the hidden stylesheet state would otherwise
+       leak into AnimeJS' computed `to` values. */
+    if (words.length > 0) {
+      animations.push(
+        waapi.animate(words, {
+          opacity: { from: 0, to: 1 },
+          translateY: { from: 12, to: 0 },
+          scale: { from: 0.985, to: 1 },
+          duration: TITLE_DURATION,
+          delay: stagger(WORD_STAGGER, { start: TITLE_DELAY }),
+          ease: EASE,
+        })
+      )
     }
 
-    /* -------------------------------------------------------------------
-       Settle the reveal.
+    if (support) {
+      animations.push(
+        waapi.animate(support, {
+          opacity: { from: 0, to: 1 },
+          translateY: { from: 12, to: 0 },
+          duration: SUPPORT_DURATION,
+          delay: SUPPORT_DELAY,
+          ease: EASE,
+        })
+      )
+    }
 
-       Each word carries a clip-path, and both the clip and a `will-change`
-       keep it promoted to its own compositing layer. Eleven permanently
-       promoted text layers is real memory and real rasterisation work, for
-       an effect that has already played.
+    if (indexLabel) {
+      animations.push(
+        waapi.animate(indexLabel, {
+          opacity: { from: 0, to: 1 },
+          translateY: { from: 12, to: 0 },
+          duration: INDEX_DURATION,
+          delay: INDEX_DELAY,
+          ease: EASE,
+        })
+      )
+    }
 
-       The animations are cancelled rather than left holding their final
-       keyframe — a filled animation overrides inline styles and the
-       stylesheet, so clearing the clip alone would not release the layer.
-       Cancelling returns every element to its stylesheet state, which is
-       the finished state, once `is-settled` lifts the word clips.
-    ------------------------------------------------------------------- */
-    const settle = () => {
-      tl.forEach((animation) => {
-        try {
-          animation.cancel()
-        } catch {
-          /* already gone */
-        }
-      })
+    if (indexItems.length > 0) {
+      animations.push(
+        waapi.animate(indexItems, {
+          opacity: { from: 0, to: 1 },
+          translateY: { from: 12, to: 0 },
+          duration: INDEX_DURATION,
+          delay: stagger(INDEX_STAGGER, { start: INDEX_DELAY + 60 }),
+          ease: EASE,
+        })
+      )
+    }
+
+    if (animations.length === 0) {
       root.classList.add("is-settled")
-      curtain?.remove()
+      return
     }
 
-    // 0 — the curtain lifts off the page.
-    at(
-      curtain,
-      [
-        { clipPath: "inset(0% 0% 0% 0%)" },
-        { clipPath: "inset(0% 0% 100% 0%)" },
-      ],
-      { duration: 1100, delay: 150, easing: EASE }
-    )
+    void Promise.all(
+      animations.map((animation) => animation.then(() => undefined))
+    ).then(settle, settle)
 
-    // 250+ — the statement rises out of its clips, word by word.
-    words.forEach((word, i) => {
-      at(
-        word,
-        [
-          {
-            transform: "translate3d(0,0.3em,0)",
-            clipPath: "inset(-0.25em 0 100% 0)",
-          },
-          {
-            transform: "translate3d(0,0,0)",
-            clipPath: "inset(-0.25em 0 -0.25em 0)",
-          },
-        ],
-        { duration: 1300, delay: 250 + i * 68, easing: EASE }
-      )
-    })
-
-    // 950 — the capability index, row by row.
-    at(
-      indexLabel,
-      [
-        { opacity: 0, transform: "translate3d(0,14px,0)" },
-        { opacity: 1, transform: "translate3d(0,0,0)" },
-      ],
-      { duration: 800, delay: 880, easing: EASE }
-    )
-
-    indexItems.forEach((item, i) => {
-      at(
-        item,
-        [
-          { opacity: 0, transform: "translate3d(0,14px,0)" },
-          { opacity: 1, transform: "translate3d(0,0,0)" },
-        ],
-        { duration: 800, delay: 950 + i * 70, easing: EASE }
-      )
-    })
-
-    // 1080 — the supporting column.
-    at(
-      support,
-      [
-        { opacity: 0, transform: "translate3d(0,20px,0)" },
-        { opacity: 1, transform: "translate3d(0,0,0)" },
-      ],
-      { duration: 1000, delay: 1200, easing: EASE }
-    )
-
-    /* -------------------------------------------------------------------
-       The page is frozen for the length of the reveal and released the
-       moment the last beat lands. A visitor who tries to scroll in the
-       meantime releases it immediately — nobody should feel stuck.
-    ------------------------------------------------------------------- */
-    lockScroll()
-
-    const release = () => {
-      unlockScroll()
-      window.removeEventListener("wheel", release)
-      window.removeEventListener("pointerdown", release)
-      window.removeEventListener("keydown", release)
-    }
-
-    window.addEventListener("wheel", release, { passive: true, once: true })
-    // pointerdown fires before click, so a tap on an in-page link during the
-    // reveal unlocks the page and the click still lands.
-    window.addEventListener("pointerdown", release, {
-      passive: true,
-      once: true,
-    })
-    window.addEventListener("keydown", release, { once: true })
-
-    const last = tl[tl.length - 1]
-    if (last) {
-      last.finished.then(release).catch(release)
-    }
-    // Backstop, in case the animation never reports back.
-    window.setTimeout(release, 3200)
-
-    // Settle the reveal once it has played, and as a backstop if the tab was
-    // backgrounded and the compositor never got to it.
-    if (last) {
-      last.finished.then(settle).catch(settle)
-    }
-    window.setTimeout(settle, 3600)
-  } else {
-    // Reduced motion: drop the curtain and release the clips so the hero is
-    // simply present rather than animated.
-    curtain?.remove()
-    document.documentElement.classList.remove("js")
+    // Backstop, in case a callback never reports back (e.g. a tab that was
+    // backgrounded while the reveal was playing).
+    const lastIndexAt =
+      INDEX_DELAY + 60 + Math.max(0, indexItems.length - 1) * INDEX_STAGGER
+    window.setTimeout(settle, lastIndexAt + INDEX_DURATION + 1200)
+  } catch (error) {
+    settle()
+    throw error
   }
+}
 
-  /* ---------------------------------------------------------------------
-     Scroll-linked drift + pointer parallax
-  --------------------------------------------------------------------- */
-  const pointer = { x: 0, y: 0 }
-  const eased = { x: 0, y: 0 }
-  let scroll = 0
-  let scrollTarget = 0
-  let hasPointer = false
-  let lastProgress = -1
-
-  const lenis = getLenis()
-  if (lenis) {
-    lenis.on("scroll", (e: { scroll: number }) => {
-      scrollTarget = e.scroll
-    })
-  } else {
-    window.addEventListener(
-      "scroll",
-      () => {
-        scrollTarget = window.scrollY
-      },
-      { passive: true }
-    )
-  }
-
-  window.addEventListener(
-    "pointermove",
-    (event) => {
-      pointer.x = event.clientX
-      pointer.y = event.clientY
-      hasPointer = true
-    },
-    { passive: true }
-  )
-
-  // The hero's height is read on every frame to work out the scroll
-  // progress. Reading it live forces a synchronous layout, so it is cached
-  // and only refreshed when the layout could have changed.
-  let heroHeight = root.offsetHeight || window.innerHeight
-  const measure = () => {
-    heroHeight = root.offsetHeight || window.innerHeight
-  }
-  window.addEventListener("resize", measure, { passive: true })
-
-  // The loop only runs while the hero is on screen. Everything it writes is
-  // a transform or an opacity, so nothing is laid out while it runs.
-  let visible = true
-  let running = false
-  const motion = !reduced()
-
-  const frame = () => {
-    // Ease the scroll value so the drift lags the input slightly.
-    scroll += (scrollTarget - scroll) * 0.12
-    eased.x += (pointer.x - eased.x) * 0.06
-    eased.y += (pointer.y - eased.y) * 0.06
-
-    const progress = Math.min(1, Math.max(0, scroll / heroHeight))
-
-    // Only touch the DOM when the values have actually moved. An idle
-    // pointer should cost nothing.
-    if (Math.abs(progress - lastProgress) > 0.0005) {
-      lastProgress = progress
-      if (title) {
-        const lift = progress * -70
-        const scale = 1 - progress * 0.055
-        const driftX = hasPointer ? (eased.x / window.innerWidth - 0.5) * 14 : 0
-        title.style.transform = `translate3d(${driftX.toFixed(2)}px, ${lift.toFixed(
-          2
-        )}px, 0) scale(${scale.toFixed(4)})`
-        title.style.opacity = String(Math.max(0, 1 - progress * 0.55))
-      }
-
-      if (support) {
-        support.style.opacity = String(Math.max(0, 1 - progress * 1.5))
-        support.style.transform = `translate3d(0, ${(-progress * 34).toFixed(
-          2
-        )}px, 0)`
-      }
-    }
-
-    if (visible) requestAnimationFrame(frame)
-    else running = false
-  }
-
-  const play = () => {
-    if (!motion || running) return
-    running = true
-    requestAnimationFrame(frame)
-  }
-
-  if (motion && "IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        visible = entry.isIntersecting
-        if (visible) play()
-      },
-      { rootMargin: "20% 0px" }
-    )
-    observer.observe(root)
-  } else if (motion) {
-    play()
-  }
-
-  /* ---------------------------------------------------------------------
-     Live local time — Karachi, PKT. Rendered wherever a [data-clock]
-     element exists; skipped entirely if the hero has none.
-  --------------------------------------------------------------------- */
+/* ---------------------------------------------------------------------
+   Live local time — Karachi, PKT. Rendered wherever a [data-clock]
+   element exists; skipped entirely if the hero has none.
+   --------------------------------------------------------------------- */
+function initClock(root: HTMLElement) {
   const clock = q<HTMLElement>(root, "[data-clock]")
-  if (clock) {
-    const tick = () => {
-      clock.textContent = new Intl.DateTimeFormat("en-GB", {
-        timeZone: "Asia/Karachi",
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-        hour12: false,
-      }).format(new Date())
-    }
-    tick()
-    setInterval(tick, 1000)
+  if (!clock) return
+
+  const tick = () => {
+    clock.textContent = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Asia/Karachi",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: false,
+    }).format(new Date())
   }
+  tick()
+  setInterval(tick, 1000)
 }
