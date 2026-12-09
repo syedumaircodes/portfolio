@@ -1,4 +1,14 @@
 User-agent: *
 Allow: /
 
+# Discovery and user-triggered agents stay on the wildcard rule above:
+# OAI-SearchBot, PerplexityBot, Claude-SearchBot, meta-webindexer, etc.
+# Training / model-development crawlers are opted out here, matching the
+# ai-train=no content signal declared in llms.txt.
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: meta-externalagent
+Disallow: /
+
 Sitemap: https://syedumaircodes.com/sitemap.xml
