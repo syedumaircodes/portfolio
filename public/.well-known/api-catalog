@@ -1,10 +1,10 @@
 {
   "linkset": [
     {
-      "anchor": "https://syedumaircodes.vercel.app/",
+      "anchor": "https://syedumaircodes.com/",
       "describedby": [
         {
-          "href": "https://syedumaircodes.vercel.app/llms.txt",
+          "href": "https://syedumaircodes.com/llms.txt",
           "type": "text/plain",
           "title": "Machine-readable profile"
         }

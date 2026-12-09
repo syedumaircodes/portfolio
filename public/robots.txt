@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://syedumaircodes.vercel.app/sitemap.txt
+Sitemap: https://syedumaircodes.com/sitemap.xml

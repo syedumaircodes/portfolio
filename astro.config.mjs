@@ -8,7 +8,7 @@ import react from "@astrojs/react"
 export default defineConfig({
   // Keep in sync with `seo.url` in src/data/site.ts — used for canonical URLs
   // and Astro.url so absolute links resolve correctly.
-  site: "https://syedumaircodes.vercel.app",
+  site: "https://syedumaircodes.com",
   vite: {
     plugins: [tailwindcss()],
   },

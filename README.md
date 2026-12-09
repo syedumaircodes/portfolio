@@ -1,8 +1,8 @@
 # astro-folio
 
 A minimal, single-page dark portfolio built with Astro, Tailwind CSS v4 and shadcn
-tokens. No client-side framework code ships — the only JavaScript on the page is a
-small inline script that powers the sticky-header state.
+tokens. Canonical domain: `https://syedumaircodes.com` (keep `site` in
+`astro.config.mjs` and `seo.url` in `src/data/site.ts` in sync).
 
 ## Content
 
@@ -79,8 +79,8 @@ capability manifest, also served at the predecessor path
 publishes — the page and its WebMCP tools, `llms.txt`, `index.md`, the API
 catalog, and the résumé PDF — with `urn:air:` identifiers and representative
 queries. Both paths are served as `application/json` with
-`Access-Control-Allow-Origin: *`, and `robots.txt` advertises the manifest with
-an `Agentmap` directive.
+`Access-Control-Allow-Origin: *`. The `Link` response header on `/` advertises
+the manifest directly; `robots.txt` deliberately uses only standard directives.
 
 ## Design notes
 

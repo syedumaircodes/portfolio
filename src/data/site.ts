@@ -212,7 +212,7 @@ export const site: Site = {
   ],
 
   seo: {
-    url: "https://syedumaircodes.vercel.app",
+    url: "https://syedumaircodes.com",
     handle: "syedumaircodes",
     twitter: "@syedumaircodes",
     title: "Syed Umair Ali | Full-Stack Engineer & Product Builder in Karachi",

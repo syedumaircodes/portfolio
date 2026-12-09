@@ -2,14 +2,14 @@
   "specVersion": "1.0",
   "host": {
     "displayName": "Syed Umair Ali",
-    "identifier": "did:web:syedumaircodes.vercel.app"
+    "identifier": "did:web:syedumaircodes.com"
   },
   "entries": [
     {
-      "identifier": "urn:air:syedumaircodes.vercel.app:page:portfolio",
+      "identifier": "urn:air:syedumaircodes.com:page:portfolio",
       "displayName": "Syed Umair Ali portfolio",
       "type": "text/html",
-      "url": "https://syedumaircodes.vercel.app/",
+      "url": "https://syedumaircodes.com/",
       "description": "Portfolio for Syed Umair Ali, a full-stack engineer in Karachi. In browsers that support WebMCP, the page also exposes tools to read the profile and projects, scroll to a section, open a project, and download the résumé.",
       "capabilities": [
         "get_profile",
@@ -26,10 +26,10 @@
       ]
     },
     {
-      "identifier": "urn:air:syedumaircodes.vercel.app:profile:llms-txt",
+      "identifier": "urn:air:syedumaircodes.com:profile:llms-txt",
       "displayName": "Portfolio profile in llms.txt",
       "type": "text/plain",
-      "url": "https://syedumaircodes.vercel.app/llms.txt",
+      "url": "https://syedumaircodes.com/llms.txt",
       "description": "Authoritative plain-text profile: role, summary, capabilities, projects, socials, and contact details.",
       "representativeQueries": [
         "who is Syed Umair Ali",
@@ -39,10 +39,10 @@
       ]
     },
     {
-      "identifier": "urn:air:syedumaircodes.vercel.app:page:index-md",
+      "identifier": "urn:air:syedumaircodes.com:page:index-md",
       "displayName": "Portfolio page as Markdown",
       "type": "text/markdown",
-      "url": "https://syedumaircodes.vercel.app/index.md",
+      "url": "https://syedumaircodes.com/index.md",
       "description": "Build-time Markdown representation of the portfolio page, generated from the same content that renders the HTML.",
       "representativeQueries": [
         "get this portfolio as Markdown",
@@ -51,10 +51,10 @@
       ]
     },
     {
-      "identifier": "urn:air:syedumaircodes.vercel.app:catalog:api-catalog",
+      "identifier": "urn:air:syedumaircodes.com:catalog:api-catalog",
       "displayName": "Machine-readable resource catalog",
       "type": "application/linkset+json",
-      "url": "https://syedumaircodes.vercel.app/.well-known/api-catalog",
+      "url": "https://syedumaircodes.com/.well-known/api-catalog",
       "description": "RFC 9727 linkset pointing at the site's machine-readable representations.",
       "representativeQueries": [
         "what machine-readable resources does this site publish",
@@ -62,10 +62,10 @@
       ]
     },
     {
-      "identifier": "urn:air:syedumaircodes.vercel.app:document:resume",
+      "identifier": "urn:air:syedumaircodes.com:document:resume",
       "displayName": "Syed Umair Ali résumé",
       "type": "application/pdf",
-      "url": "https://syedumaircodes.vercel.app/resume.pdf",
+      "url": "https://syedumaircodes.com/resume.pdf",
       "description": "Downloadable PDF résumé for Syed Umair Ali.",
       "representativeQueries": [
         "download Syed Umair Ali's résumé",

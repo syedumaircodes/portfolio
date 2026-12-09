@@ -23,7 +23,7 @@ const { seo } = site
 const {
   title = seo.title,
   description = seo.description,
-  canonical = seo.url,
+  canonical = `${seo.url}/`,
   image = seo.ogImage,
 } = Astro.props
 
@@ -73,7 +73,7 @@ const jsonLd = {
         skills: seo.skills,
         sameAs,
       },
-      knowsLanguage: ["Python", "TypeScript", "JavaScript"],
+      knowsLanguage: "en",
       sameAs,
     },
     {
@@ -160,10 +160,6 @@ const jsonLd = {
       name="robots"
       content="index, follow, max-image-preview:large, max-snippet:-1"
     />
-    <meta
-      name="keywords"
-      content={`${site.name}, ${seo.handle}, full-stack engineer Karachi, software engineer Pakistan, ${site.role}, ${seo.skills.slice(0, 6).join(", ")}`}
-    />
 
     <!-- Open Graph -->
     <meta property="og:type" content="profile" />
@@ -174,7 +170,7 @@ const jsonLd = {
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={absoluteImage} />
     <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="600" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={seo.ogImageAlt} />
     <meta property="profile:first_name" content="Syed Umair" />
     <meta property="profile:last_name" content="Ali" />
@@ -198,6 +194,14 @@ const jsonLd = {
          apply when they can actually be animated. -->
     <script is:inline>
       document.documentElement.classList.add("js")
+      // If the hero module never loads, .js would leave the curtain up and
+      // the headline clipped. Drop it after a safe window in that case.
+      window.setTimeout(() => {
+        const hero = document.querySelector("[data-hero]")
+        if (hero && !hero.classList.contains("is-settled")) {
+          document.documentElement.classList.remove("js")
+        }
+      }, 5000)
     </script>
   </head>
   <body class="relative min-h-svh overflow-x-hidden">
