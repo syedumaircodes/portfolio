@@ -1,14 +1,16 @@
 User-agent: *
+Content-Signal: ai-train=no, search=yes, ai-input=yes
 Allow: /
 
 # Discovery and user-triggered agents stay on the wildcard rule above:
 # OAI-SearchBot, PerplexityBot, Claude-SearchBot, meta-webindexer, etc.
 # Training / model-development crawlers are opted out here, matching the
-# ai-train=no content signal declared in llms.txt.
+# ai-train=no Content-Signal declared below and in llms.txt.
 User-agent: GPTBot
 User-agent: ClaudeBot
 User-agent: Google-Extended
 User-agent: meta-externalagent
+Content-Signal: ai-train=no, search=yes, ai-input=yes
 Disallow: /
 
 Sitemap: https://syedumaircodes.com/sitemap.xml
