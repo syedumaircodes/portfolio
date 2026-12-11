@@ -10,7 +10,7 @@
       "displayName": "Syed Umair Ali portfolio",
       "type": "text/html",
       "url": "https://syedumaircodes.com/",
-      "description": "Portfolio for Syed Umair Ali, a full-stack engineer in Karachi. In browsers that support WebMCP, the page also exposes tools to read the profile and projects, scroll to a section, open a project, and download the résumé.",
+      "description": "Portfolio for Syed Umair Ali, an AI-Native Engineer in Karachi. In browsers that support WebMCP, the page also exposes tools to read the profile and projects, scroll to a section, open a project, and download the résumé.",
       "capabilities": [
         "get_profile",
         "list_projects",

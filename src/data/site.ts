@@ -120,10 +120,10 @@ export type Seo = {
 
 export const site: Site = {
   name: "Syed Umair Ali",
-  role: "Full-stack software engineer",
+  role: "AI-Native Engineer",
   headline: "I turn ideas into *software*\nthat works in the real world.",
   intro:
-    "I'm Syed Umair Ali, an AI Native Engineer in Karachi. In the past year I've shipped 9 projects for 5 clients, and I work wherever the problem is, whether that's data models, APIs, interfaces, or the deploy that finally ships it.",
+    "I'm Syed Umair Ali, an AI-Native Engineer in Karachi. In the past year I've shipped 9 projects for 5 clients, and I work wherever the problem is, whether that's data models, APIs, interfaces, or the deploy that finally ships it.",
   email: "syedumairali.617@gmail.com",
   capabilities: [
     {
@@ -215,11 +215,11 @@ export const site: Site = {
     url: "https://syedumaircodes.com",
     handle: "syedumaircodes",
     twitter: "@syedumaircodes",
-    title: "Syed Umair Ali | Full-Stack Engineer & Product Builder in Karachi",
+    title: "Syed Umair Ali | AI-Native Engineer & Product Builder in Karachi",
     description:
-      "Full-stack engineer in Karachi, Pakistan. Syed Umair Ali builds SaaS products end to end with Python, FastAPI, Next.js, GCP and payments-grade microservices.",
+      "AI-Native Engineer in Karachi, Pakistan. Syed Umair Ali builds SaaS products end to end with Python, FastAPI, Next.js, GCP and payments-grade microservices.",
     summary:
-      "Full-stack engineer and product builder based in Karachi, Pakistan. I specialise in end-to-end execution — from data to deployment — shipping real products, including a production-grade payments backend of ~5 microservices, and iterating rapidly. Pragmatic problem-solving over perfect code.",
+      "AI-Native Engineer and product builder based in Karachi, Pakistan. I specialise in end-to-end execution — from data to deployment — shipping real products, including a production-grade payments backend of ~5 microservices, and iterating rapidly. Pragmatic problem-solving over perfect code.",
     location: {
       city: "Karachi",
       region: "Sindh",
@@ -288,6 +288,6 @@ export const site: Site = {
     ],
     ogImage: "/og-image.png",
     ogImageAlt:
-      "Syed Umair Ali — full-stack engineer and product builder based in Karachi, Pakistan",
+      "Syed Umair Ali — AI-Native Engineer and product builder based in Karachi, Pakistan",
   },
 }
