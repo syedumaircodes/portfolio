@@ -20,6 +20,22 @@
       }
     }
   ],
+  "rewrites": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept",
+          "value": {
+            "re": "(?i)text/markdown"
+          }
+        }
+      ],
+      "destination": "/404.md",
+      "statusCode": 404
+    }
+  ],
   "headers": [
     {
       "source": "/",
@@ -36,6 +52,19 @@
     },
     {
       "source": "/index.md",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/markdown; charset=utf-8"
+        },
+        {
+          "key": "Vary",
+          "value": "Accept"
+        }
+      ]
+    },
+    {
+      "source": "/404.md",
       "headers": [
         {
           "key": "Content-Type",

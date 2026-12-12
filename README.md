@@ -45,6 +45,16 @@ The catalog is served as `application/linkset+json` from `public/.well-known/`.
 Response headers only apply on Vercel; `astro dev` and `astro preview` do not
 read `vercel.json`.
 
+### Agent-friendly 404s
+
+`public/404.md` is a short Markdown explanation with links back to the home
+page, `llms.txt` and the sitemap. A `rewrites` rule in `vercel.json` serves it
+for unmatched paths when the request asks for `Accept: text/markdown`, with
+`statusCode: 404`. Rewrites check the filesystem first, so real files and the
+existing `/` → `/index.md` negotiation keep working; browsers still get the
+host's standard HTML 404 page. `Content-Type: text/markdown; charset=utf-8`
+and `Vary: Accept` are set explicitly on `/404.md`.
+
 ### Brand + product signals
 
 `src/data/site.ts` is the single source for the name/product pairing agents use
