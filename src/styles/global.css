@@ -67,7 +67,7 @@
   --destructive: oklch(0.577 0.245 27.325);
   --border: oklch(0.92 0.004 286.32);
   --input: oklch(0.92 0.004 286.32);
-  --ring: oklch(0.705 0.015 286.067);
+  --ring: oklch(0.55 0.02 286);
   --surface: oklch(0.968 0.002 286.375);
   --surface-hover: oklch(0.94 0.003 286.32);
   --chart-1: oklch(0.871 0.006 286.286);
@@ -280,20 +280,6 @@
 [data-reveal="media"][data-reveal-armed].is-visible {
   clip-path: inset(0% 0% 0% 0%);
   transform: scale(1);
-}
-
-/* Hairlines draw from the left. */
-[data-reveal="rule"] {
-  transform-origin: left;
-  transition: transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-[data-reveal="rule"][data-reveal-armed] {
-  transform: scaleX(0);
-}
-
-[data-reveal="rule"][data-reveal-armed].is-visible {
-  transform: scaleX(1);
 }
 
 /* Display type rises out of its own clip — headlines never fade in as a

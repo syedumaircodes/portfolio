@@ -1,4 +1,5 @@
 import { site } from "@/data/site"
+import { getLenis } from "./lenis"
 
 /**
  * WebMCP: expose the page's real, public actions as browser-agent tools.
@@ -141,10 +142,17 @@ const tools: WebMcpTool[] = [
       const reduced = window.matchMedia(
         "(prefers-reduced-motion: reduce)"
       ).matches
-      target.scrollIntoView({
-        behavior: reduced ? "auto" : "smooth",
-        block: "start",
-      })
+      const lenis = getLenis()
+      if (lenis && !reduced) {
+        // Lenis owns scroll position. Going through it keeps the agent's jump
+        // in sync with in-page anchors, including the same -96 offset.
+        lenis.scrollTo(target, { offset: -96 })
+      } else {
+        target.scrollIntoView({
+          behavior: reduced ? "auto" : "smooth",
+          block: "start",
+        })
+      }
       return { section }
     },
   },

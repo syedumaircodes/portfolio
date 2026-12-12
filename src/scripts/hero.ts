@@ -52,10 +52,24 @@ function run(root: HTMLElement) {
   const indexItems = qa<HTMLElement>(root, "[data-index-item]")
   const indexLabel = q<HTMLElement>(root, "[data-index-label]")
 
+  // The reveal is a closed loop: it earns its keep once. On later visits in
+  // the same session, land on the settled composition instead of replaying a
+  // 3.5s choreography the visitor has already seen.
+  const seenKey = "hero:seen"
+  let seen = false
+  try {
+    seen = window.sessionStorage.getItem(seenKey) === "1"
+  } catch {
+    /* storage can be blocked; the reveal simply plays again */
+  }
+
   /* ---------------------------------------------------------------------
      Load timeline
   --------------------------------------------------------------------- */
-  if (!reduced()) {
+  if (seen) {
+    root.classList.add("is-settled")
+    curtain?.remove()
+  } else if (!reduced()) {
     const tl: Animation[] = []
     const at = (
       el: Element | null | undefined,
@@ -90,6 +104,11 @@ function run(root: HTMLElement) {
       })
       root.classList.add("is-settled")
       curtain?.remove()
+      try {
+        window.sessionStorage.setItem(seenKey, "1")
+      } catch {
+        /* storage can be blocked; the reveal simply plays again next time */
+      }
     }
 
     // 0 — the curtain lifts off the page.
@@ -202,7 +221,10 @@ function run(root: HTMLElement) {
   let scroll = 0
   let scrollTarget = 0
   let hasPointer = false
+  let pointerDirty = false
   let lastProgress = -1
+  let lastEasedX = 0
+  let lastEasedY = 0
 
   const lenis = getLenis()
   if (lenis) {
@@ -225,6 +247,7 @@ function run(root: HTMLElement) {
       pointer.x = event.clientX
       pointer.y = event.clientY
       hasPointer = true
+      pointerDirty = true
     },
     { passive: true }
   )
@@ -245,27 +268,40 @@ function run(root: HTMLElement) {
   const motion = !reduced()
 
   const frame = () => {
-    // Ease the scroll value so the drift lags the input slightly.
+    // Ease both the scroll and the pointer so the drift lags the input
+    // slightly instead of snapping to it.
     scroll += (scrollTarget - scroll) * 0.12
     eased.x += (pointer.x - eased.x) * 0.06
     eased.y += (pointer.y - eased.y) * 0.06
 
     const progress = Math.min(1, Math.max(0, scroll / heroHeight))
+    const progressChanged = Math.abs(progress - lastProgress) > 0.0005
+    // The pointer needs its own dirty check: it can move while the page is
+    // perfectly still, and an idle pointer should still cost nothing.
+    const pointerChanged =
+      pointerDirty ||
+      (hasPointer &&
+        (Math.abs(eased.x - lastEasedX) > 0.1 ||
+          Math.abs(eased.y - lastEasedY) > 0.1))
 
-    // Only touch the DOM when the values have actually moved. An idle
-    // pointer should cost nothing.
-    if (Math.abs(progress - lastProgress) > 0.0005) {
-      lastProgress = progress
+    if (progressChanged || pointerChanged) {
       if (title) {
         const lift = progress * -70
         const scale = 1 - progress * 0.055
         const driftX = hasPointer ? (eased.x / window.innerWidth - 0.5) * 14 : 0
-        title.style.transform = `translate3d(${driftX.toFixed(2)}px, ${lift.toFixed(
-          2
-        )}px, 0) scale(${scale.toFixed(4)})`
+        const driftY = hasPointer ? (eased.y / window.innerHeight - 0.5) * 10 : 0
+        title.style.transform = `translate3d(${driftX.toFixed(2)}px, ${(
+          lift + driftY
+        ).toFixed(2)}px, 0) scale(${scale.toFixed(4)})`
         title.style.opacity = String(Math.max(0, 1 - progress * 0.55))
       }
+      lastEasedX = eased.x
+      lastEasedY = eased.y
+      pointerDirty = false
+    }
 
+    if (progressChanged) {
+      lastProgress = progress
       if (support) {
         support.style.opacity = String(Math.max(0, 1 - progress * 1.5))
         support.style.transform = `translate3d(0, ${(-progress * 34).toFixed(
@@ -295,24 +331,5 @@ function run(root: HTMLElement) {
     observer.observe(root)
   } else if (motion) {
     play()
-  }
-
-  /* ---------------------------------------------------------------------
-     Live local time — Karachi, PKT. Rendered wherever a [data-clock]
-     element exists; skipped entirely if the hero has none.
-  --------------------------------------------------------------------- */
-  const clock = q<HTMLElement>(root, "[data-clock]")
-  if (clock) {
-    const tick = () => {
-      clock.textContent = new Intl.DateTimeFormat("en-GB", {
-        timeZone: "Asia/Karachi",
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-        hour12: false,
-      }).format(new Date())
-    }
-    tick()
-    setInterval(tick, 1000)
   }
 }

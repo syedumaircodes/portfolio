@@ -107,7 +107,6 @@ const lines: Word[][] = site.headline.split("\n").map((line) =>
                   {...(social.download ? { download: social.download } : {})}
                 >
                   <Icon name={social.icon} class="size-5" />
-                  <span class="pointer-events-none absolute inset-0 rounded-full opacity-0 transition-opacity duration-300 group-hover/social:opacity-100" />
                 </a>
               </li>
             ))}
@@ -123,7 +122,7 @@ const lines: Word[][] = site.headline.split("\n").map((line) =>
             {site.capabilities.map((capability) => (
               <li data-index-item>
                 <div class="group flex flex-col gap-1 py-3.5 sm:py-4 lg:flex-row lg:items-baseline lg:justify-between lg:gap-10">
-                  <span class="min-w-0 shrink-0 text-[0.9375rem] font-medium text-foreground transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]">
+                  <span class="min-w-0 shrink-0 text-[0.9375rem] font-medium text-foreground transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:translate-x-1">
                     {capability.label}
                   </span>
                   <span class="min-w-0 text-xs text-muted-foreground lg:text-right">
