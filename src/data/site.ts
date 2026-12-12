@@ -88,6 +88,13 @@ export type Seo = {
   description: string
   /** Plain-text positioning statement reused in OG/Twitter and JSON-LD. */
   summary: string
+  /**
+   * Clear product terms paired with the brand. Feeds the meta keywords tag and
+   * WebSite JSON-LD `keywords`; every entry also appears in visible page copy.
+   */
+  keywords: string[]
+  /** Main service types, used as Service JSON-LD `serviceType`. */
+  serviceTypes: string[]
   location: {
     city: string
     region: string
@@ -215,11 +222,23 @@ export const site: Site = {
     url: "https://syedumaircodes.com",
     handle: "syedumaircodes",
     twitter: "@syedumaircodes",
-    title: "Syed Umair Ali | AI-Native Engineer & Product Builder in Karachi",
+    title: "Syed Umair Ali — AI-Native Engineer & Product Builder in Karachi",
     description:
-      "AI-Native Engineer in Karachi, Pakistan. Syed Umair Ali builds SaaS products end to end with Python, FastAPI, Next.js, GCP and payments-grade microservices.",
+      "AI-Native Engineer in Karachi, Pakistan. Syed Umair Ali builds SaaS products end to end with FastAPI, Next.js, GCP and payments-grade microservices.",
     summary:
-      "AI-Native Engineer and product builder based in Karachi, Pakistan. I specialise in end-to-end execution — from data to deployment — shipping real products, including a production-grade payments backend of ~5 microservices, and iterating rapidly. Pragmatic problem-solving over perfect code.",
+      "AI-Native Engineer and product builder based in Karachi, Pakistan. I specialise in end-to-end execution as an AI-Native Engineer — from data to deployment — shipping real products, including a production-grade payments backend of ~5 microservices, and iterating rapidly. Pragmatic problem-solving over perfect code.",
+    keywords: [
+      "Syed Umair Ali",
+      "AI-Native Engineer",
+      "FastAPI",
+      "Node.js",
+      "TypeScript",
+      "Next.js",
+      "React",
+      "PostgreSQL",
+      "Redis",
+    ],
+    serviceTypes: ["AI-Native Engineer"],
     location: {
       city: "Karachi",
       region: "Sindh",
@@ -239,8 +258,7 @@ export const site: Site = {
       endDate: "2025",
     },
     skills: [
-      "Python",
-      "Go",
+      "AI-Native Engineer",
       "FastAPI",
       "Node.js",
       "Nest.js",

@@ -45,6 +45,18 @@ The catalog is served as `application/linkset+json` from `public/.well-known/`.
 Response headers only apply on Vercel; `astro dev` and `astro preview` do not
 read `vercel.json`.
 
+### Brand + product signals
+
+`src/data/site.ts` is the single source for the name/product pairing agents use
+to resolve the brand to this domain. `seo.keywords` feeds both the meta keywords
+tag and WebSite JSON-LD `keywords`; `seo.serviceTypes` feeds the main `Service`
+node's `serviceType`; and the home page title, role and heading all spell out
+"Syed Umair Ali" with "AI-Native Engineer". The same terms appear in
+`/llms.txt` and `/index.md`, and every canonical URL stays on the apex domain
+so no redirect chain hides it. Search ranking itself is an off-site signal: it
+depends on indexing, inbound links and time, so on-page markup can only make the
+association unambiguous — it cannot guarantee a top-10 result.
+
 ### Markdown for agents
 
 `/` content-negotiates on `Accept`. Requests containing `text/markdown` are
@@ -108,4 +120,5 @@ bun run preview    # preview the build
 bun run typecheck  # astro check
 bun run lint       # eslint
 bun run format     # prettier
+bun run test       # build + node:test checks on dist/ and vercel.json
 ```

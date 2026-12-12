@@ -30,7 +30,7 @@ ${site.intro}
 
 ${seo.summary}
 
-## What I work with
+## What I work with: AI-Native Engineer
 
 ${site.capabilities.map(({ label, detail }) => `- **${label}** — ${detail}`).join("\n")}
 

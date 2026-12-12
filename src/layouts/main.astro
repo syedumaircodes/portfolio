@@ -44,7 +44,7 @@ const jsonLd = {
       "@type": "Person",
       "@id": `${seo.url}/#person`,
       name: site.name,
-      alternateName: [seo.handle, "SyedUmairCodes"],
+      alternateName: [seo.handle, "SyedUmairCodes", "syedumaircodes.com"],
       jobTitle: site.role,
       description: seo.summary,
       url: `${seo.url}/`,
@@ -94,11 +94,22 @@ const jsonLd = {
       })),
     },
     {
+      "@type": "Service",
+      "@id": `${seo.url}/#service`,
+      name: "AI-Native Engineer",
+      description: seo.summary,
+      serviceType: seo.serviceTypes,
+      provider: { "@id": `${seo.url}/#person` },
+      url: `${seo.url}/`,
+    },
+    {
       "@type": "WebSite",
       "@id": `${seo.url}/#website`,
       url: `${seo.url}/`,
       name: site.name,
+      alternateName: [seo.handle, "syedumaircodes.com"],
       description: seo.description,
+      keywords: seo.keywords,
       inLanguage: "en",
       publisher: { "@id": `${seo.url}/#person` },
     },
@@ -141,6 +152,7 @@ const jsonLd = {
 
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="keywords" content={seo.keywords.join(", ")} />
     <meta name="author" content={site.name} />
     <link rel="canonical" href={canonical} />
     <link

@@ -48,7 +48,7 @@ Website: https://syedumaircodes.com
 Do Not Use: SyedUmair, umair617, Umair Syed, SyedUmairCodes (capitalized as one word is fine for GitHub; lowercase @syedumaircodes for social)
 
 Official Description:
-Syed Umair Ali is an AI-Native Engineer and product builder based in Karachi, Pakistan. He builds SaaS products end to end with Python, FastAPI, Next.js and GCP, and works at the intersection of backend reliability and polished, performant UI — including a production-grade payments backend built from ~5 microservices — with a product-first mindset that prioritizes shipping over speculation.
+Syed Umair Ali is an AI-Native Engineer and product builder based in Karachi, Pakistan. He builds SaaS products end to end with FastAPI, Next.js and GCP, and works at the intersection of backend reliability and polished, performant UI — including a production-grade payments backend built from ~5 microservices — with a product-first mindset that prioritizes shipping over speculation.
 
 Current Role: Software Engineer, remote (since Jul 2025)
 Location: Karachi, Pakistan (UTC +05:00)
