@@ -61,8 +61,8 @@ export type Site = {
   name: string
   role: string
   /**
-   * Rendered as-is, split on "\n" into headline lines. Wrap a word in
-   * asterisks to set it in the display face's true italic.
+   * Rendered as-is, split on "\n" into headline lines. Asterisks mark
+   * emphasis for the markdown output and are stripped from the hero.
    */
   headline: string
   intro: string

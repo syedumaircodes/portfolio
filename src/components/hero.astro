@@ -5,22 +5,18 @@ import { site } from "@/data/site"
 
 /**
  * The statement is broken into words so each one can rise out of its own clip
- * on load. `*word*` in the data is set in the display face's true italic.
+ * on load. Asterisks in the data are authoring markers only: the display face
+ * has no italic, so they are stripped and every word is set upright.
  */
 
-type Word = { text: string; italic: boolean }
+type Word = { text: string }
 
 const lines: Word[][] = site.headline.split("\n").map((line) =>
   line
-    .split(/(\*[^*]+\*)/)
+    .replace(/\*/g, "")
+    .split(" ")
     .filter(Boolean)
-    .flatMap((part) =>
-      part
-        .replace(/\*/g, "")
-        .split(" ")
-        .filter(Boolean)
-        .map((text) => ({ text, italic: part.startsWith("*") }))
-    )
+    .map((text) => ({ text }))
 )
 ---
 
@@ -37,12 +33,13 @@ const lines: Word[][] = site.headline.split("\n").map((line) =>
     <div class="flex flex-1 flex-col justify-center py-16 sm:py-20 lg:py-24">
       <!-- The statement -->
       <div class="relative">
-        <!-- Two authored lines have to hold at every width. The floor is set
-             so "that works in the real world." fits a 320px phone, and the
-             desktop ramp keeps the long second line on one row from sm up. -->
+        <!-- Two authored lines have to hold at every width. ST Nazm sets ~25%
+             wider than the face this ramp was tuned for, so the sizes are
+             scaled down to keep the same two-line silhouette: the long second
+             line still fits a 320px phone and holds one row from sm up. -->
         <h1
           data-title
-          class="display text-[clamp(1.625rem,8.4vw,3rem)] sm:text-[clamp(3rem,8.9vw,8rem)]"
+          class="display text-[clamp(1.25rem,6.2vw,3rem)] sm:text-[clamp(2.5rem,6.6vw,6.25rem)]"
         >
           {lines.map((line, index) => (
             <>
@@ -53,13 +50,7 @@ const lines: Word[][] = site.headline.split("\n").map((line) =>
               )}
               {line.map((word, wordIndex) => (
                 <>
-                  <span
-                    class:list={[
-                      "hero-word",
-                      word.italic && "hero-word--italic",
-                    ]}
-                    data-word
-                  >
+                  <span class="hero-word" data-word>
                     {word.text}
                   </span>
                   {wordIndex < line.length - 1 && " "}
@@ -116,7 +107,7 @@ const lines: Word[][] = site.headline.split("\n").map((line) =>
         <!-- The index -->
         <div>
           <h2 class="meta text-muted-foreground" data-index-label>
-            What I work with: AI-Native Engineer
+            What I work with
           </h2>
           <ol data-index class="mt-3 flex flex-col">
             {site.capabilities.map((capability) => (
@@ -167,10 +158,5 @@ const lines: Word[][] = site.headline.split("\n").map((line) =>
      holding a compositing layer for the rest of the session. */
   :global(html.js) [data-hero].is-settled .hero-word {
     clip-path: none;
-  }
-
-  /* The italic word uses the display face's true italic cut. */
-  .hero-word--italic {
-    font-style: italic;
   }
 </style>

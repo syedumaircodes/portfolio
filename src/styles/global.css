@@ -1,9 +1,17 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource-variable/inter";
-@import "@fontsource/instrument-serif/latin-400.css";
-@import "@fontsource/instrument-serif/latin-400-italic.css";
+@import "@fontsource-variable/valley-sans";
+
+/* ST Nazm: the display face. A variable serif with a 250–1200 weight axis,
+   shipped as a single upright cut. */
+@font-face {
+  font-family: "ST Nazm";
+  src: url("./fonts/nazm_serif.ttf") format("truetype");
+  font-weight: 250 1200;
+  font-style: normal;
+  font-display: swap;
+}
 
 /* ---------------------------------------------------------------------------
    Metric-matched fallbacks.
@@ -18,33 +26,35 @@
    figures are measured, not guessed.
 --------------------------------------------------------------------------- */
 
-/* Instrument Serif: 3192.9 units per 100px of sample text, ascent 99,
-   descent 31. Times/Liberation Serif: 3865.87, ascent 89, descent 22. */
+/* ST Nazm: 3401.6 units per 100px of sample text at weight 400, ascent 95,
+   descent 25. Times/Liberation Serif: 3004.8, ascent 89, descent 22. */
 @font-face {
-  font-family: "Instrument Serif Fallback";
+  font-family: "ST Nazm Fallback";
   src: local("Times New Roman"), local("Liberation Serif"), local("Times");
-  size-adjust: 82.6%;
-  ascent-override: 99%;
-  descent-override: 31%;
-}
-
-/* DejaVu Serif is the generic serif on some Linux systems: 4914.26 wide. */
-@font-face {
-  font-family: "Instrument Serif Fallback";
-  src: local("DejaVu Serif");
-  size-adjust: 65%;
-  ascent-override: 99%;
-  descent-override: 31%;
-}
-
-/* Inter Variable: 4500.88 wide, ascent 96, descent 25. Arial/Helvetica/
-   Liberation Sans: 4196.83, ascent 90, descent 22. */
-@font-face {
-  font-family: "Inter Fallback";
-  src: local("Arial"), local("Helvetica"), local("Liberation Sans");
-  size-adjust: 107.2%;
-  ascent-override: 96%;
+  size-adjust: 113.2%;
+  ascent-override: 95%;
   descent-override: 25%;
+}
+
+/* DejaVu Serif is the generic serif on some Linux systems: 4914.26 wide
+   against Times at 3865.87, so its adjustment is 113.2 / 1.271. */
+@font-face {
+  font-family: "ST Nazm Fallback";
+  src: local("DejaVu Serif");
+  size-adjust: 89.1%;
+  ascent-override: 95%;
+  descent-override: 25%;
+}
+
+/* Valley Sans Variable: 4142.9 units per 100px of sample text at weight 400,
+   ascent 96, descent 24. Arial/Helvetica/Liberation Sans: 3824.7, ascent 90,
+   descent 22. */
+@font-face {
+  font-family: "Valley Sans Fallback";
+  src: local("Arial"), local("Helvetica"), local("Liberation Sans");
+  size-adjust: 108.3%;
+  ascent-override: 96%;
+  descent-override: 24%;
 }
 
 @custom-variant dark (&:is(.dark *));
@@ -123,9 +133,9 @@
 }
 
 @theme inline {
-  --font-sans: "Inter Variable", "Inter Fallback", sans-serif;
-  --font-heading: "Inter Variable", "Inter Fallback", sans-serif;
-  --font-display: "Instrument Serif", "Instrument Serif Fallback", serif;
+  --font-sans: "Valley Sans Variable", "Valley Sans Fallback", sans-serif;
+  --font-heading: "Valley Sans Variable", "Valley Sans Fallback", sans-serif;
+  --font-display: "ST Nazm", "ST Nazm Fallback", serif;
   --color-surface: var(--surface);
   --color-surface-hover: var(--surface-hover);
   --color-sidebar-ring: var(--sidebar-ring);
@@ -200,7 +210,7 @@
 }
 
 /* Engineered meta layer: small, tracked, uppercase labels that pair with the
-   Instrument Serif display type to keep the page precise. */
+   ST Nazm display type to keep the page precise. */
 @utility meta {
   font-family: var(--font-sans);
   font-size: 0.6875rem;
@@ -211,7 +221,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Display type: Instrument Serif is a single-weight (400) high-contrast serif.
+/* Display type: ST Nazm is a variable high-contrast serif (250–1200 weight).
    It is used for statements only — never below ~28px, never for body copy. */
 @utility display {
   font-family: var(--font-display);
