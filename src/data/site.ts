@@ -130,11 +130,11 @@ export type Seo = {
 export const site: Site = {
   name: "Syed Umair Ali",
   role: "AI-Native Engineer",
-  headline: "I turn ideas into *software*\nthat works in the real world.",
+  headline: "I turn ideas into *software*\nfor both humans and AI.",
   intro:
-    "I'm Syed Umair Ali, an AI-Native Engineer in Karachi. In the past year I've shipped 9 projects for 5 clients, and I work wherever the problem is, whether that's data models, APIs, interfaces, or the deploy that finally ships it.",
+    "I'm Syed Umair Ali, an AI-Native Engineer from Karachi. I've shipped 9 projects for 5 clients so far, I build differnet kinds of software projects and I love to learn while building.",
   introSecondary:
-    "Most of my work starts with a messy problem and a short deadline. I map the data flow, build the smallest version that proves the idea, then harden it for real users — with tests, observability, and a deploy that doesn't wake me up at night.",
+    "It doesn't matter what kind of software or tech stack your team uses, I can get upto speed on almost any tech stack and technology.",
   email: "syedumairali.617@gmail.com",
   capabilities: [
     {
