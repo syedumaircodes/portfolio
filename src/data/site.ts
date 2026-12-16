@@ -66,8 +66,6 @@ export type Site = {
    */
   headline: string
   intro: string
-  /** Second hero paragraph, set below `intro`. */
-  introSecondary: string
   email: string
   /** Disciplines listed in the hero's index. */
   capabilities: Capability[]
@@ -132,9 +130,7 @@ export const site: Site = {
   role: "AI-Native Engineer",
   headline: "I turn ideas into *software*\nfor both humans and AI.",
   intro:
-    "I'm Syed Umair Ali, an AI-Native Engineer from Karachi. I've shipped 9 projects for 5 clients so far, I build differnet kinds of software projects and I love to learn while building.",
-  introSecondary:
-    "It doesn't matter what kind of software or tech stack your team uses, I can get upto speed on almost any tech stack and technology.",
+    "I'm Syed Umair Ali, an AI-Native Engineer from Karachi. I've shipped 9 projects for 5 clients so far, building software across a range of products and stacks and currently  looking for a new role.",
   email: "syedumairali.617@gmail.com",
   capabilities: [
     {
